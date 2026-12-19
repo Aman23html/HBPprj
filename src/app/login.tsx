@@ -1,5 +1,5 @@
 import { Redirect } from 'expo-router';
-import { useState } from 'react';
+import React, { useState } from 'react';
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -131,7 +131,7 @@ export default function LoginScreen() {
 
           <GoogleLoginButton onPress={handleLogin} loading={authBusy || isSigningIn} />
 
-          {__DEV__ ? (
+          {(globalThis as typeof globalThis & { __DEV__?: boolean }).__DEV__ === true ? (
             <View className="mt-5 w-full max-w-[380px] rounded-[10px] bg-slate-50 p-3">
               <Text className="mb-1 font-semibold text-slate-700">
                 Development-only email test
